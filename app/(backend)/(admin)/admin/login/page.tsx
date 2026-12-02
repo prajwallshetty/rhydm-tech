@@ -2,7 +2,7 @@
 
 import { Suspense, useActionState, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Shield, Lock, Mail, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Shield, Lock, Mail, ArrowRight } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { loginAdminAction } from "@/app/(backend)/(admin)/admin/actions";
 
@@ -16,11 +16,6 @@ export default function AdminLoginPage() {
   const [state, formAction, isPending] = useActionState(loginAdminAction, null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
-  const fillDemo = () => {
-    setEmail("admin@rhydm-tech.com");
-    setPassword("admin123");
-  };
 
   return (
     <div className="relative flex min-h-screen items-center justify-center bg-background px-4 py-12">
@@ -36,26 +31,6 @@ export default function AdminLoginPage() {
           <Logo className="h-20 w-auto mx-auto" />
           <h1 className="text-2xl font-bold tracking-tight text-foreground">Admin Portal</h1>
           <p className="text-sm text-muted-foreground">Sign in to manage Disposal & Store operations</p>
-        </div>
-
-        {/* Demo credentials hint */}
-        <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 text-xs space-y-2">
-          <div className="flex items-center justify-between font-semibold text-primary">
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4" /> Demo Admin Access
-            </span>
-            <button
-              type="button"
-              onClick={fillDemo}
-              className="text-xs underline hover:text-primary/80 font-medium cursor-pointer"
-            >
-              Auto-fill
-            </button>
-          </div>
-          <div className="text-muted-foreground space-y-0.5">
-            <p><span className="font-mono text-foreground">admin@rhydm-tech.com</span></p>
-            <p><span className="font-mono text-foreground">admin123</span></p>
-          </div>
         </div>
 
         {/* Form */}
@@ -81,7 +56,7 @@ export default function AdminLoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@rhydm-tech.com"
+                placeholder="you@example.com"
                 className="w-full rounded-lg border border-input bg-background/50 pl-10 pr-4 py-2.5 text-sm outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
             </div>
