@@ -62,20 +62,13 @@ export async function getCartProducts(
     let warrantyMonths = baseProduct.warrantyMonths;
     let imageUrl = baseProduct.images?.[0]?.url ?? null;
     let name = baseProduct.name;
-    let resolvedVariantId = item.variantId;
 
-    if (pWithV.variants.length > 0) {
-      let variant = item.variantId
-        ? pWithV.variants.find((v) => v.id === item.variantId)
-        : null;
-
-      // If variantId is omitted or no longer matches, resolve to first variant
-      if (!variant) {
-        variant = pWithV.variants[0];
-      }
+    // A line with no (or a stale) variantId is priced as the base product, the
+    // same rule the order and payment code applies.
+    if (item.variantId) {
+      const variant = pWithV.variants.find((v) => v.id === item.variantId);
 
       if (variant) {
-        resolvedVariantId = variant.id;
         priceCents = variant.priceCents ?? priceCents;
         compareAtCents = variant.compareAtCents ?? compareAtCents;
         stock = variant.stock;
@@ -95,7 +88,8 @@ export async function getCartProducts(
 
     resolvedProducts.push({
       slug: item.slug,
-      variantId: resolvedVariantId,
+      // Echo the requested id: the cart and checkout match lines on it.
+      variantId: item.variantId,
       name,
       priceCents,
       compareAtCents,

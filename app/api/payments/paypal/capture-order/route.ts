@@ -188,7 +188,8 @@ export async function POST(request: Request) {
 
       items.push({
         productId: product.id,
-        variantId: line.variantId || null,
+        // Only real database variants; generated placeholder ids are dropped.
+        variantId: variantSnapshot?.variantId ?? null,
         variantSnapshot: variantSnapshot,
         name,
         sku,

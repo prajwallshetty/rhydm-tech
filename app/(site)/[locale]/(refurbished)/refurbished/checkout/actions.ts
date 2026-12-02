@@ -194,7 +194,8 @@ export async function placeOrder(values: unknown): Promise<PlaceOrderResult> {
 
       items.push({
         productId: product.id,
-        variantId: line.variantId || null,
+        // Only real database variants; generated placeholder ids are dropped.
+        variantId: variantSnapshot?.variantId ?? null,
         variantSnapshot: variantSnapshot ? (variantSnapshot as any) : undefined,
         name,
         sku,
