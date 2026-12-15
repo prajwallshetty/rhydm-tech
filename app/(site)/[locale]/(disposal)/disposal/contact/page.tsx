@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
 import { JsonLd } from "@/components/seo/json-ld";
 import { COMPANY } from "@/lib/business";
+import { getAdminSiteSettings } from "@/lib/repositories/admin";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { localBusinessSchema, singleSchema } from "@/lib/seo/schemas";
 
@@ -38,6 +39,15 @@ export default async function ContactPage({
   const t = await getTranslations("disposal.contact");
   const tc = await getTranslations("disposal");
 
+  // Editable from /admin/settings — falls back to the built-in COMPANY
+  // constants only until an admin saves the form once.
+  const settings = await getAdminSiteSettings();
+  const email = settings.email || COMPANY.email;
+  const phone = settings.phone || COMPANY.phone;
+  const addressLines = (settings.address || "").trim()
+    ? settings.address.split(",").map((part) => part.trim()).filter(Boolean)
+    : [COMPANY.address.street, `${COMPANY.address.postalCode} ${COMPANY.address.city}`, COMPANY.address.country];
+
   return (
     <>
       <PageHeader
@@ -61,28 +71,29 @@ export default async function ContactPage({
               <div className="space-y-5">
                 <ContactRow icon={Mail} label={t("email")}>
                   <a
-                    href={`mailto:${COMPANY.email}`}
+                    href={`mailto:${email}`}
                     className="transition-colors hover:text-brand"
                   >
-                    {COMPANY.email}
+                    {email}
                   </a>
                 </ContactRow>
 
                 <ContactRow icon={Phone} label={t("phone")}>
                   <a
-                    href={`tel:${COMPANY.phone.replace(/[^+\d]/g, "")}`}
+                    href={`tel:${phone.replace(/[^+\d]/g, "")}`}
                     className="transition-colors hover:text-brand"
                   >
-                    {COMPANY.phone}
+                    {phone}
                   </a>
                 </ContactRow>
 
                 <ContactRow icon={MapPin} label={t("office")}>
-                  {COMPANY.address.street}
-                  <br />
-                  {COMPANY.address.postalCode} {COMPANY.address.city}
-                  <br />
-                  {COMPANY.address.country}
+                  {addressLines.map((line, i) => (
+                    <span key={i}>
+                      {line}
+                      {i < addressLines.length - 1 && <br />}
+                    </span>
+                  ))}
                 </ContactRow>
 
                 <ContactRow icon={Clock} label={t("hours")}>

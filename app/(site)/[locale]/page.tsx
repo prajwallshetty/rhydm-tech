@@ -19,8 +19,8 @@ export async function generateMetadata({
   return createPageMetadata({
     locale,
     title: isDe
-      ? "Rhydm Tech – IT Asset Disposal & Refurbished IT"
-      : "Rhydm Tech | IT Asset Disposal & Refurbished Technology",
+      ? "Rhydm Technologies – IT Asset Disposal & Refurbished IT"
+      : "Rhydm Technologies | IT Asset Disposal & Refurbished Technology",
     absoluteTitle: true,
     description: isDe
       ? "Rhydm Tech ist ein in Berlin ansässiges Technologieunternehmen, das sich auf IT-Asset-Disposition (ITAD), sichere Datenvernichtung, zirkuläre IT-Lösungen und hochwertige generalüberholte IT-Geräte spezialisiert hat."

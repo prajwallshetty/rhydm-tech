@@ -356,7 +356,11 @@ export const SECTION_DEFS: SectionDef[] = [
     },
   },
   {
-    key: "site.settings",
+    // Deliberately NOT "site.settings" — that key is owned by the separate
+    // /admin/settings page (lib/repositories/admin.ts), which stores an
+    // unrelated {companyName, email, phone, ...} shape under it. The two
+    // used to share this key and silently overwrote each other's saves.
+    key: "site.footer.socials",
     division: "DISPOSAL",
     label: "Footer — social links",
     renderedOn: "Footer on every page",
