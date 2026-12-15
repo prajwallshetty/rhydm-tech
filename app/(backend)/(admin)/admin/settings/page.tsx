@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Save, Settings, Building, Mail, Phone, MapPin, Share2 } from "lucide-react";
 import { getAdminSiteSettings } from "@/lib/repositories/admin";
 import { saveSiteSettingsAction } from "@/app/(backend)/(admin)/admin/actions";
+import { SettingsImageField } from "@/components/admin/settings-image-fields";
 
 export default async function AdminSettingsPage() {
   const settings = await getAdminSiteSettings();
@@ -143,25 +144,19 @@ export default async function AdminSettingsPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 pt-2">
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-muted-foreground">Logo Asset URL</label>
-              <input
-                type="text"
-                name="logoUrl"
-                defaultValue={settings.logoUrl}
-                className="w-full rounded-lg border border-input bg-background/50 px-3.5 py-2 text-xs font-mono outline-none focus:border-primary"
-              />
-            </div>
+            <SettingsImageField
+              name="logoUrl"
+              label="Logo"
+              defaultValue={settings.logoUrl}
+              folder="logos"
+            />
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-muted-foreground">Favicon Asset URL</label>
-              <input
-                type="text"
-                name="faviconUrl"
-                defaultValue={settings.faviconUrl}
-                className="w-full rounded-lg border border-input bg-background/50 px-3.5 py-2 text-xs font-mono outline-none focus:border-primary"
-              />
-            </div>
+            <SettingsImageField
+              name="faviconUrl"
+              label="Favicon"
+              defaultValue={settings.faviconUrl}
+              folder="icons"
+            />
           </div>
         </div>
 

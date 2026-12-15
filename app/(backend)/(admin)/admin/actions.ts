@@ -538,6 +538,9 @@ export async function saveSiteSettingsAction(formData: FormData) {
   });
 
   revalidatePath("/admin/settings");
+  // The contact page (and the logo everywhere) read these same settings.
+  revalidatePath("/disposal", "layout");
+  revalidatePath("/refurbished", "layout");
 }
 
 export async function saveExchangeRulesAction(formData: FormData) {
@@ -784,8 +787,8 @@ export async function saveSiteSectionAction(
   });
 
   revalidatePath("/admin/content");
-  // site.settings renders in both divisions' footers.
-  if (key === "site.settings") {
+  // site.footer.socials renders in both divisions' footers.
+  if (key === "site.footer.socials") {
     revalidatePath("/disposal", "layout");
     revalidatePath("/refurbished", "layout");
   } else {

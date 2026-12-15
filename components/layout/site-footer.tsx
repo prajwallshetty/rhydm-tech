@@ -13,7 +13,7 @@ export async function SiteFooter({ division }: { division: Division }) {
   const meta = DIVISION_META[division];
   // Social links are editable in /admin/content ("Footer — social links").
   const locale = await getLocale();
-  const settings = await getSectionContent<SiteSettingsContent>("site.settings", locale);
+  const settings = await getSectionContent<SiteSettingsContent>("site.footer.socials", locale);
   const t = await getTranslations("footer");
 
   return (
